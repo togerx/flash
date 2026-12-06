@@ -185,8 +185,10 @@ src/
     LinkAccountModal.jsx rattacher un compte à une session anonyme
     NavLayout.jsx        navigation principale : onglets Paquets · Groupes · Compte
                          (barre du bas < 768 px, barre latérale ≥ 768 px)
-    AccountPage.jsx      page Compte : pseudo, connexion, thème, mises à jour,
-                         reset, suppression (ex-fenêtre « Mon compte »)
+    AccountPage.jsx      page Compte en sections : Profil · Connexion · Affichage ·
+                         Application · Données · Zone sensible (ex-fenêtre « Mon compte »)
+    SettingsList.jsx     briques de réglages : section titrée, ligne d'action, ligne
+                         d'info, interrupteur (toutes alignées à gauche, 52 px min.)
     AppUpdateRow.jsx     « Rechercher une mise à jour » + date du build
     UpdatePrompt.jsx     bandeau « nouvelle version disponible »
     DeckView.jsx         cartes d'un paquet : éditeur, recherche, sélection,
@@ -338,7 +340,12 @@ cors.json                (optionnel — CORS Storage, désormais peu utile)
 - **Page Paquets sans barre de défilement** (classe `no-scrollbar` sur `<html>`, comme
   l'accueil de Darts Scorer). En-têtes collants : **pas de filet**, une ombre douce
   seulement quand la liste passe dessous.
-- **Thème sombre** (bascule dans l'onglet Compte ; script anti-flash dans `index.html`)
+- **Page Compte** : sections de réglages façon iOS/Android (`SettingsList`), ordonnées de
+  l'usage courant au plus risqué ; toutes les lignes alignées à gauche (icône, libellé,
+  précision, valeur/chevron), seul « Changer » (bouton de formulaire) est centré. Deux
+  colonnes dès 1024 px. ⚠️ grille en `grid-cols-1` explicite : sans, la colonne prend la
+  largeur du contenu et déborde.
+- **Thème sombre** (interrupteur « Thème sombre » dans l'onglet Compte ; script anti-flash dans `index.html`)
 - **Mises à jour** (repris de Pilot Maths Trainer) : `registerType: "prompt"` — une
   nouvelle version s'installe EN ATTENTE et le bandeau `UpdatePrompt` (monté dans
   `main.jsx`) propose « Mettre à jour » ; jamais affiché pendant une révision
