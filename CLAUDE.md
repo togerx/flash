@@ -374,6 +374,11 @@ firebase login
   pas `.env`. `auth/operation-not-allowed` = fournisseur pas activé.
 - **`min-h-0` sur les enfants flex** : sans lui, un enfant flex ne rétrécit pas sous
   son contenu (cartes de révision qui débordent, pieds de modale poussés hors écran).
+- **Barre d'onglets du bas qui disparaissait un instant** en changeant de page : (1) un
+  écran rendu HORS de `NavLayout` (l'attente « Ouverture du paquet… ») démontait la
+  barre — tout écran connecté doit passer par `screen` dans App ; (2) Safari iOS fait
+  clignoter un élément fixe **flouté** (`backdrop-blur`) quand la page animée derrière
+  change : la barre est **opaque** et sur sa propre couche (`translateZ(0)`).
 - **`StrictMode`** double-monte les effets en dev : ne pas s'appuyer sur un `setTimeout`
   nettoyé par un autre effet (le badge « Encore » a été cassé ainsi).
 - **Compteurs dénormalisés** : toute mutation de carte doit ajuster `stats`/`cardCount`

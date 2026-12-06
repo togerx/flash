@@ -340,9 +340,6 @@ export default function App() {
   const joined = decks.find((d) => d.id === openId);
   const open = joined || (preview?.id === openId ? preview : null);
 
-  if (openId && !open) {
-    return <Shell centered><Loading label="Ouverture du paquet…" /></Shell>;
-  }
   if (multi) return <MultiReview decks={multi} uid={uid} onExit={() => setMulti(null)} />;
 
   // Actions du compte (page Compte ; la liaison sert aussi aux bandeaux de l'accueil).
@@ -369,7 +366,12 @@ export default function App() {
      un groupe ouvert, puis la racine de l'onglet actif. */
   const openGroup = groups.find((g) => g.id === openGroupId);
   let screen;
-  if (open) {
+  if (openId && !open) {
+    // Paquet pas encore chargé (aperçu depuis un groupe) : l'attente s'affiche
+    // DANS la navigation. Rendue hors de NavLayout, elle démontait la barre du
+    // bas, qui disparaissait le temps du chargement.
+    screen = <Shell centered><Loading label="Ouverture du paquet…" /></Shell>;
+  } else if (open) {
     screen = (
       <DeckView
         deck={open}
