@@ -9,7 +9,7 @@ import {
   watchGroupFolders, createGroupFolder, renameGroupFolder, deleteGroupFolder, setCatalogFolder,
 } from "../lib/groups";
 import { joinDeck } from "../lib/decks";
-import { watchUserPrefs, toggleDeckFolder, tagsOf } from "../lib/folders";
+import { watchUserPrefs, cachedUserPrefs, toggleDeckFolder, tagsOf } from "../lib/folders";
 import { filterCatalog, countByFolder, folderOfEntry, canManageFolder, sortFolders } from "../lib/groupFolders";
 import { FolderPicker, FoldersModal, FolderChip } from "./FoldersModal";
 import ViewToggle, { useDeckView } from "./ViewToggle";
@@ -27,7 +27,7 @@ export default function GroupView({ group, uid, pseudo, myDeckIds, onBack, onOpe
   const [joining, setJoining] = useState(null);
   const [membersOpen, setMembersOpen] = useState(false);
   const [tagEntry, setTagEntry] = useState(null);   // paquet du catalogue qu'on range dans des dossiers
-  const [prefs, setPrefs] = useState({ folders: [], deckTags: {} });
+  const [prefs, setPrefs] = useState(() => cachedUserPrefs(uid));
 
   useBack(onBack);   // balayage à deux doigts = revenir à l'accueil
 

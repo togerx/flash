@@ -22,7 +22,7 @@ import LinkAccountModal from "./components/LinkAccountModal";
 import ShareModal from "./components/ShareModal";
 import { FolderPicker, FolderChip } from "./components/FoldersModal";
 import {
-  watchUserPrefs, toggleDeckFolder, tagsOf, createFolder, renameFolder, reorderFolders, deleteFolder,
+  watchUserPrefs, cachedUserPrefs, toggleDeckFolder, tagsOf, createFolder, renameFolder, reorderFolders, deleteFolder,
 } from "./lib/folders";
 import { useLongPress } from "./lib/longPress";
 import { moveId, sameOrder } from "./lib/listOrder";
@@ -664,7 +664,8 @@ function Home({ decks, loadingDecks, uid, account, onLinkAccount, onSendVerifica
   const [sharing, setSharing] = useState(null);   // paquet dont on montre le partage
   const [importing, setImporting] = useState(false);
   // Dossiers personnels (étiquettes) : un seul doc utilisateur, écouté ici.
-  const [prefs, setPrefs] = useState({ folders: [], deckTags: {} });
+  // Derniers dossiers connus d'emblée (pas de barre vide au retour sur l'onglet).
+  const [prefs, setPrefs] = useState(() => cachedUserPrefs(uid));
   const [activeFolder, setActiveFolder] = useState(null);   // null=tous · "none"=sans dossier · sinon id
   // Gestion des dossiers SUR PLACE (barre de puces) : création, renommage,
   // suppression, déplacement par appui long.

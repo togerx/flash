@@ -278,7 +278,11 @@ cors.json                (optionnel — CORS Storage, désormais peu utile)
   `data-no-tab-swipe` et un écouteur `touchmove` NON passif posé d'avance (sinon le
   navigateur défile et coupe le glisser).
   Stockés dans `users/{uid}` → **synchronisés** entre appareils, gérés hors ligne
-  par le cache. Distincts des **groupes** (qui, eux, sont partagés). L'uid étant
+  par le cache. **Écoute robuste** (`watchUserPrefs`) : une écoute Firestore en
+  erreur s'arrête pour de bon → on garde les derniers dossiers affichés et on relance
+  après 2 s, 4 s, 8 s… (≤ 1 min) ; un refus des règles est signalé en clair dans la
+  console. Dernières valeurs mémorisées (`cachedUserPrefs`) : pas de barre vide au
+  retour sur l'onglet. Distincts des **groupes** (qui, eux, sont partagés). L'uid étant
   préservé à la liaison d'un compte anonyme, ils suivent tout seuls ; seule la
   migration par copie devrait les réunir (à faire — voir « Reste à faire »).
 

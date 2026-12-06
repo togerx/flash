@@ -31,17 +31,51 @@ const genId = () => Math.random().toString(36).slice(2, 10);
 
 const EMPTY = { folders: [], deckTags: {} };
 
+/* Dernières préférences reçues, par utilisateur (mémoire de la page) : une vue
+   qui se remonte (changement d'onglet) affiche aussitôt les dossiers connus au
+   lieu d'une barre vide le temps du premier instantané. */
+const lastPrefs = new Map();
+export const cachedUserPrefs = (uid) => lastPrefs.get(uid) || EMPTY;
+
+/* Délai avant de relancer une écoute tombée en erreur : 2 s, 4 s, 8 s… plafonné
+   à une minute (pas de rafale de requêtes si l'erreur persiste). */
+export const retryDelay = (attempt) => Math.min(60_000, 2_000 * 2 ** Math.max(0, attempt));
+
 /* Écoute le document de préférences. Renvoie toujours une forme complète, même
-   quand le document n'existe pas encore (nouvel utilisateur). */
+   quand le document n'existe pas encore (nouvel utilisateur).
+
+   Robuste aux erreurs : une écoute Firestore en erreur S'ARRÊTE pour de bon. On
+   garde alors les dernières valeurs connues (on n'efface plus les dossiers à
+   l'écran) et on relance l'écoute après un délai croissant. Un refus des règles
+   est signalé en clair dans la console : c'est le symptôme d'une règle
+   `users/{uid}` non publiée (npm run deploy:rules). */
 export function watchUserPrefs(uid, cb) {
-  return onSnapshot(
-    userRef(uid),
-    (snap) => {
-      const d = snap.data() || {};
-      cb({ folders: d.folders || [], deckTags: d.deckTags || {} });
-    },
-    (e) => { if (e?.code !== "permission-denied") console.error("Écoute des préférences", e); cb(EMPTY); },
-  );
+  let unsub = null;
+  let timer = null;
+  let stopped = false;
+  let attempt = 0;
+  const listen = () => {
+    unsub = onSnapshot(
+      userRef(uid),
+      (snap) => {
+        attempt = 0;
+        const d = snap.data() || {};
+        const prefs = { folders: d.folders || [], deckTags: d.deckTags || {} };
+        lastPrefs.set(uid, prefs);
+        cb(prefs);
+      },
+      (e) => {
+        if (e?.code === "permission-denied") {
+          console.warn("Dossiers perso : lecture refusée par les règles Firestore — la règle users/{uid} est-elle publiée ? (npm run deploy:rules)");
+        } else {
+          console.error("Écoute des préférences", e);
+        }
+        if (!stopped) timer = setTimeout(() => { if (!stopped) listen(); }, retryDelay(attempt++));
+      },
+    );
+  };
+  listen();
+  return () => { stopped = true; clearTimeout(timer); unsub?.(); };
 }
 
 /* Crée un dossier. setDoc(merge) crée le document au premier usage sans écraser
