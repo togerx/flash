@@ -270,6 +270,10 @@ cors.json                (optionnel — CORS Storage, désormais peu utile)
 - **Dossiers** (étiquettes) **personnels** : rangent SA liste d'accueil (barre de
   filtres Tous/dossier/Sans dossier), un paquet peut porter plusieurs étiquettes.
   Assignation par carte (⋮ « Dossiers… ») ou en lot (sélection → « Ranger »).
+  Barre de dossiers sur **UNE ligne défilant latéralement, sans barre de défilement**
+  (classe `.no-scrollbar`), qui déborde jusqu'aux bords de l'écran ; le dossier
+  sélectionné (élargi par ses icônes) revient dans le champ, à 16 px du bord
+  (`scroll-padding`).
   **Gérés sur place** dans la barre de puces (plus de bouton/fenêtre « Dossiers ») :
   **+** en fin de liste crée un dossier ; le dossier **sélectionné** porte ses icônes
   **renommer** (saisie sur place) et **supprimer** (confirmation) ; **appui long** sur

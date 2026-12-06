@@ -956,7 +956,7 @@ function Home({ decks, loadingDecks, uid, account, onLinkAccount, onSendVerifica
           « + » en crée un. `data-no-tab-swipe` : un glisser ici déplace un
           dossier, il ne change pas d'onglet. */}
       {!loadingDecks && decks.length > 0 && (
-        <div ref={chipBarRef} data-no-tab-swipe className="mt-3 flex flex-wrap items-center gap-1.5">
+        <div ref={chipBarRef} data-no-tab-swipe className="no-scrollbar -mx-4 mt-2 flex scroll-px-4 items-center gap-1.5 overflow-x-auto overflow-y-hidden px-4 py-1 sm:-mx-6 sm:scroll-px-6 sm:px-6">
           <FolderChip label="Tous" count={decks.length} active={activeFolder === null} onClick={() => setActiveFolder(null)} />
           {shownFolders.map((f) => {
             if (renamingFolder?.id === f.id) {
@@ -972,7 +972,7 @@ function Home({ decks, loadingDecks, uid, account, onLinkAccount, onSendVerifica
                   }}
                   onBlur={(e) => submitRenameFolder(f.id, e.currentTarget.value)}
                   aria-label="Nouveau nom du dossier"
-                  className="h-8 w-40 rounded-full border border-violet-400 bg-white px-3 text-sm text-slate-900 outline-none dark:bg-slate-900 dark:text-slate-100"
+                  className="h-8 w-40 shrink-0 rounded-full border border-violet-400 bg-white px-3 text-sm text-slate-900 outline-none dark:bg-slate-900 dark:text-slate-100"
                 />
               );
             }
@@ -988,7 +988,13 @@ function Home({ decks, loadingDecks, uid, account, onLinkAccount, onSendVerifica
                 label={f.name}
                 count={decks.filter((d) => deckFolders(d.id).includes(f.id)).length}
                 active={selected}
-                onClick={() => setActiveFolder(f.id)}
+                onClick={(e) => {
+                  setActiveFolder(f.id);
+                  // Sur une ligne qui défile : la puce sélectionnée (élargie par ses
+                  // icônes) revient entièrement dans le champ.
+                  const chip = e.currentTarget.closest("[data-folder-chip]");
+                  requestAnimationFrame(() => chip?.scrollIntoView({ inline: "nearest", block: "nearest", behavior: "smooth" }));
+                }}
                 pressProps={{
                   ...press,
                   "data-folder-chip": f.id,
@@ -1041,14 +1047,14 @@ function Home({ decks, loadingDecks, uid, account, onLinkAccount, onSendVerifica
               onBlur={(e) => submitNewFolder(e.currentTarget.value)}
               placeholder="Nouveau dossier"
               aria-label="Nom du nouveau dossier"
-              className="h-8 w-40 rounded-full border border-violet-400 bg-white px-3 text-sm text-slate-900 outline-none placeholder:text-slate-400 dark:bg-slate-900 dark:text-slate-100"
+              className="h-8 w-40 shrink-0 rounded-full border border-violet-400 bg-white px-3 text-sm text-slate-900 outline-none placeholder:text-slate-400 dark:bg-slate-900 dark:text-slate-100"
             />
           ) : (
             <button
               onClick={openNewFolder}
               aria-label="Nouveau dossier"
               title="Nouveau dossier"
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-slate-500 ring-1 ring-slate-200 transition hover:text-violet-700 hover:ring-slate-300 dark:bg-slate-900 dark:text-slate-400 dark:ring-slate-700 dark:hover:text-violet-300 dark:hover:ring-slate-600"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-slate-500 ring-1 ring-slate-200 transition hover:text-violet-700 hover:ring-slate-300 dark:bg-slate-900 dark:text-slate-400 dark:ring-slate-700 dark:hover:text-violet-300 dark:hover:ring-slate-600"
             >
               <Plus size={16} />
             </button>

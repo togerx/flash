@@ -119,10 +119,10 @@ html.has-app-nav .update-prompt { padding-bottom: 0.75rem; }
   html.has-app-nav .update-prompt { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
 }
 
-/* Page sans barre de défilement visible (page Paquets) : on défile toujours au
-   doigt, à la molette ou au pavé tactile. Classe posée sur <html> par la page. */
-html.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
-html.no-scrollbar::-webkit-scrollbar { display: none; }
+/* Défilement sans barre visible (on défile au doigt, à la molette ou au pavé
+   tactile) : sur <html> pour la page Paquets, et sur la ligne des dossiers. */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
 
 /* Menu de tri (SortMenu) : apparition courte depuis son bouton. */
 @keyframes sort-menu-in { from { opacity: 0; transform: translateY(-4px) scale(.97); } to { opacity: 1; transform: none; } }

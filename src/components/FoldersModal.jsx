@@ -299,7 +299,7 @@ export function FolderChip({ label, count, active, onClick, icon, folderId, drag
     <span
       data-folder-id={folderId}
       {...pressProps}
-      className={`flex select-none items-center rounded-full text-sm font-medium ring-1 transition [-webkit-touch-callout:none] ${
+      className={`flex shrink-0 select-none items-center rounded-full text-sm font-medium ring-1 transition [-webkit-touch-callout:none] ${
         lifted
           ? "z-10 scale-105 bg-violet-100 text-violet-800 shadow-lg ring-2 ring-violet-500 dark:bg-violet-500/25 dark:text-violet-100"
           : dragOver
