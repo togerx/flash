@@ -55,7 +55,10 @@ export default defineConfig({
             urlPattern: /^https:\/\/firebasestorage\.googleapis\.com\/.*/i,
             handler: "CacheFirst",
             options: {
-              cacheName: "images-cartes",
+              // « v2 » : l'ancien cache a pu garder des ERREURS servies pendant le
+              // blocage de Storage (réponses opaques indistinguables) ; il est
+              // supprimé au démarrage (src/lib/imageHeal.js, même nom à tenir à jour).
+              cacheName: "images-cartes-v2",
               expiration: { maxEntries: 600, maxAgeSeconds: 60 * 60 * 24 * 60 },
               cacheableResponse: { statuses: [0, 200] },
             },

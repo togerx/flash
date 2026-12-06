@@ -27,7 +27,8 @@ recto/verso, partagés par code ou via des groupes-catalogues. Priorité forte :
 - OS **Windows 10**, terminal **PowerShell** (⚠️ pas cmd.exe)
 - Chemin : `C:\Users\tioct\flash` · Node v25
 - Le serveur de dev tape sur le **vrai** projet Firebase (pas d'émulateur)
-- Projet Firebase **flash-25f97**, plan **Blaze**, région Europe
+- Projet Firebase **flash-25f97**, plan **Blaze** (obligatoire pour Storage : en Spark, les
+  images ne s'affichent plus), région Europe
 
 ## ⚠️ État de déploiement (à faire / à configurer)
 
@@ -403,6 +404,13 @@ firebase login
   barre — tout écran connecté doit passer par `screen` dans App ; (2) Safari iOS fait
   clignoter un élément fixe **flouté** (`backdrop-blur`) quand la page animée derrière
   change : la barre est **opaque** et sur sa propre couche (`translateZ(0)`).
+- **Images invisibles après une panne de Storage** : Storage exige l'offre **Blaze** (projet
+  repassé en Spark = images bloquées). Pire, le service worker garde les images en
+  « cache d'abord » 60 jours et une `<img>` reçoit des réponses OPAQUES : les erreurs
+  servies pendant la panne ont été mises en cache et resservies après le retour en
+  Blaze. Parade (`lib/imageHeal.js`, testé) : cache renommé `images-cartes-v2` (même nom
+  dans vite.config.js) + ancien supprimé au démarrage ; une image Storage en erreur est
+  retirée du cache et relancée UNE fois (paramètre `_retry`, ignoré par Storage).
 - **`StrictMode`** double-monte les effets en dev : ne pas s'appuyer sur un `setTimeout`
   nettoyé par un autre effet (le badge « Encore » a été cassé ainsi).
 - **Compteurs dénormalisés** : toute mutation de carte doit ajuster `stats`/`cardCount`
