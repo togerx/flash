@@ -135,7 +135,7 @@ export default function GroupView({ group, uid, pseudo, myDeckIds, onBack, onOpe
       )}
       </StickyTop>
 
-      <div className={`mt-3 ${deckView === "grid" ? "grid grid-cols-2 gap-2.5 sm:grid-cols-3" : "space-y-2.5"}`}>
+      <div className={`mt-3 ${deckView === "grid" ? "grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6" : "space-y-2.5"}`}>
         {catalog === null && (
           <div className="col-span-full flex items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-slate-200 bg-white/50 py-12 text-slate-500 dark:border-slate-700 dark:bg-slate-900/50">
             <Loader2 size={18} className="animate-spin" /> <span className="text-sm font-medium">Chargement du catalogue…</span>

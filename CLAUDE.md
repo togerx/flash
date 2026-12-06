@@ -308,8 +308,10 @@ cors.json                (optionnel — CORS Storage, désormais peu utile)
 
 **Transverse**
 - **Navigation** (`NavLayout`, décisions utilisateur) : 3 onglets **Paquets · Groupes ·
-  Compte**. Moins de 768 px de large (téléphone, même tourné) : **barre d'onglets en
-  bas** ; à partir de 768 px (tablette, ordinateur) : **barre latérale** (224 px).
+  Compte**. **Barre latérale** (224 px) si l'écran fait ≥ 768 px de large **ET**
+  ≥ 500 px de haut (variante Tailwind `nav:`, même seuil dans index.css) ; sinon
+  **barre d'onglets en bas** — un téléphone tourné à l'horizontale (large mais bas)
+  garde donc la barre du bas et toute sa largeur.
   Visible partout (aussi dans un paquet ou un groupe) **sauf pendant une révision**
   (signal `enterReview()`). Changer d'onglet ramène à sa racine. Un paquet ouvert
   depuis un groupe garde la vitrine « dessous » : « retour » y ramène. Le contenu
@@ -317,6 +319,10 @@ cors.json                (optionnel — CORS Storage, désormais peu utile)
   vue paquet au début d'une révision perdrait son état. `html.has-app-nav` +
   variables `--nav-bottom` / `--nav-left` (index.css) : hauteur des pages
   (`.min-h-page`) et position du bandeau de mise à jour.
+- **Écran horizontal = toute la largeur** (décision utilisateur) : `Shell` n'est plafonné
+  à 768 px qu'en vertical (`landscape:max-w-none`). Les grilles compactes gagnent des
+  colonnes sur grand écran (4 dès 1024 px, 5 dès 1280, 6 dès 1536) ; les cartes de
+  révision gardent leur propre largeur max (`max-w-md`).
 - **Gestes entre onglets** (repris de **Darts Scorer**, `lib/tabSwipe.js` pur et testé
   + `lib/useTabSwipe.js`) : **glissé long** gauche/droite (30 % de la largeur, ou
   lancé franc ≥ 15 %) ; la page suit le doigt, une **pastille** annonce l'onglet visé

@@ -107,7 +107,7 @@ html { overscroll-behavior-x: none; }
    hors de NavLayout. */
 :root { --nav-bottom: 0px; --nav-left: 0px; }
 html.has-app-nav { --nav-bottom: calc(4rem + env(safe-area-inset-bottom)); }
-@media (min-width: 768px) {
+@media (min-width: 768px) and (min-height: 500px) {
   html.has-app-nav { --nav-bottom: 0px; --nav-left: 14rem; }
 }
 /* Hauteur d'écran moins la barre du bas : une page courte ne défile pas. */
@@ -115,7 +115,7 @@ html.has-app-nav { --nav-bottom: calc(4rem + env(safe-area-inset-bottom)); }
 /* La barre du bas inclut déjà la marge de l'encoche : le bandeau de mise à jour
    posé au-dessus n'a besoin que d'un petit écart. */
 html.has-app-nav .update-prompt { padding-bottom: 0.75rem; }
-@media (min-width: 768px) {
+@media (min-width: 768px) and (min-height: 500px) {
   html.has-app-nav .update-prompt { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
 }
 

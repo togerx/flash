@@ -1136,7 +1136,7 @@ function Home({ decks, loadingDecks, uid, account, onLinkAccount, onSendVerifica
         <VerifyBanner email={account.email} onSend={onSendVerification} onRefresh={onRefreshUser} />
       )}
 
-      <div className={`mt-3 grid ${deckView === "grid" ? "grid-cols-2 gap-2.5 sm:grid-cols-3" : "grid-cols-1 gap-3"}`}>
+      <div className={`mt-3 grid ${deckView === "grid" ? "grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6" : "grid-cols-1 gap-3"}`}>
         {loadingDecks && (
           <div className="col-span-full rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-700 bg-white/50 dark:bg-slate-900/50">
             <Loading label="Chargement de vos paquets…" />

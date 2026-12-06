@@ -94,7 +94,9 @@ export function Shell({ children, centered, dark, fit }) {
           <WifiOff size={14} /> Hors ligne — vos modifications seront synchronisées au retour
         </div>
       )}
-      <div className={`mx-auto flex w-full max-w-3xl flex-col px-4 sm:px-6 ${
+      {/* Écran horizontal : toute la largeur disponible (décision utilisateur) ;
+          vertical : colonne de lecture plafonnée à 768 px. */}
+      <div className={`mx-auto flex w-full max-w-3xl flex-col px-4 landscape:max-w-none sm:px-6 ${
         fit ? "min-h-0 flex-1 py-3 sm:py-6" : "min-h-page py-6"
       } ${centered ? "items-center justify-center" : ""}`}>
         {children}

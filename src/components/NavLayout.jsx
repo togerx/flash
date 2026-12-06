@@ -59,7 +59,7 @@ export default function NavLayout({ tab, onTab, badges = {}, pseudo, children })
     // la page les infobulles des descendants) + data-swiping (posé par le geste) :
     // coupe les transitions pendant
     // que la barrette et la pastille suivent le doigt.
-    <div ref={shellRef} className={`group/nav bg-slate-100 dark:bg-slate-950 ${showNav ? "pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0 md:pl-56" : ""}`}>
+    <div ref={shellRef} className={`group/nav bg-slate-100 dark:bg-slate-950 ${showNav ? "pb-[calc(4rem+env(safe-area-inset-bottom))] nav:pb-0 nav:pl-56" : ""}`}>
       {/* Contenu de l'onglet : c'est lui qui suit le doigt. `pan-y` : le
           navigateur garde le défilement vertical (et le zoom) et nous laisse les
           gestes horizontaux. */}
@@ -72,7 +72,7 @@ export default function NavLayout({ tab, onTab, badges = {}, pseudo, children })
           {/* Barre latérale (tablette, ordinateur). */}
           <nav
             aria-label="Navigation principale"
-            className="fixed inset-y-0 left-0 z-40 hidden w-56 flex-col [transform:translateZ(0)] border-r border-slate-200 bg-white px-3 pb-4 pt-[max(1.25rem,env(safe-area-inset-top))] dark:border-slate-800 dark:bg-slate-900 md:flex"
+            className="fixed inset-y-0 left-0 z-40 hidden w-56 flex-col [transform:translateZ(0)] border-r border-slate-200 bg-white px-3 pb-4 pt-[max(1.25rem,env(safe-area-inset-top))] dark:border-slate-800 dark:bg-slate-900 nav:flex"
           >
             <div className="mb-6 flex items-center gap-2 px-2">
               <Logo size={34} />
@@ -117,7 +117,7 @@ export default function NavLayout({ tab, onTab, badges = {}, pseudo, children })
             // Opaque et sur SA PROPRE couche d'affichage (translateZ) : floutée par
             // transparence (backdrop-blur), Safari iOS la faisait disparaître un
             // instant pendant l'animation de la page qui change derrière elle.
-            className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] [backface-visibility:hidden] [transform:translateZ(0)] dark:border-slate-800 dark:bg-slate-900 md:hidden"
+            className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] [backface-visibility:hidden] [transform:translateZ(0)] dark:border-slate-800 dark:bg-slate-900 nav:hidden"
           >
             <ul className="relative mx-auto flex h-16 max-w-md">
               {/* Barrette de l'onglet actif : GLISSE d'onglet en onglet ; pendant
