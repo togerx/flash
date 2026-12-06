@@ -5,12 +5,18 @@ import { useOnline } from "../lib/online";
 /* Logo de l'application. `size` est la HAUTEUR : le logo est au format paysage,
    l'enfermer dans un carré le réduirait de moitié. `pulse` l'anime en
    respiration pour les attentes. */
-export function Logo({ size = 48, pulse, className = "" }) {
+/* logo.png (512 × 286) a 32 % de marge TRANSPARENTE de chaque côté : le dessin
+   n'occupe que le tiers central. `trim` retire ces marges par des marges
+   négatives (largeur image ≈ 1,79 × hauteur ; marge ≈ 0,57 × hauteur), pour
+   aligner le dessin au texte voisin sans trou. */
+const LOGO_SIDE_TRIM = 0.57;
+
+export function Logo({ size = 48, pulse, className = "", trim }) {
   return (
     <img
       src="/logo.png"
       alt=""
-      style={{ height: size }}
+      style={{ height: size, ...(trim ? { marginInline: -Math.round(size * LOGO_SIDE_TRIM) } : null) }}
       className={`w-auto shrink-0 ${pulse ? "logo-breathe" : ""} ${className}`}
     />
   );
@@ -28,8 +34,8 @@ export function Loading({ label, size = 96 }) {
 
 /* Logo cliquable en haut à gauche : présent sur toutes les vues, il ramène
    toujours à la liste des paquets. */
-export function HomeLogo({ onHome, size = 46, dark }) {
-  if (!onHome) return <Logo size={size} />;
+export function HomeLogo({ onHome, size = 46, dark, trim }) {
+  if (!onHome) return <Logo size={size} trim={trim} />;
   return (
     <button
       onClick={onHome}
@@ -37,7 +43,7 @@ export function HomeLogo({ onHome, size = 46, dark }) {
       title="Mes paquets"
       className={`-m-1 shrink-0 rounded-xl p-1 transition ${dark ? "hover:bg-white/10" : "hover:bg-slate-200/70 dark:hover:bg-white/10"}`}
     >
-      <Logo size={size} />
+      <Logo size={size} trim={trim} />
     </button>
   );
 }
@@ -97,16 +103,53 @@ export function Shell({ children, centered, dark, fit }) {
   );
 }
 
-export function Header({ title, subtitle, left, right, onHome, home }) {
+/* En-tête de page. `inline` (pages des onglets) : titre et sous-titre sur la
+   LIGNE du logo, alignés sur la même ligne de base ; le titre ne se tronque
+   jamais, le sous-titre cède la place s'il manque de largeur. */
+export function Header({ title, subtitle, left, right, onHome, home, inline }) {
   return (
-    <div className="flex items-center gap-3">
-      {home && <HomeLogo onHome={onHome} />}
+    <div className={`flex items-center ${inline ? "min-h-11 gap-2.5" : "gap-3"}`}>
+      {home && <HomeLogo onHome={onHome} size={inline ? 40 : 46} trim={inline} />}
       {left}
-      <div className="min-w-0 flex-1">
-        <h1 className="truncate text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-2xl">{title}</h1>
-        {subtitle && <p className="text-sm text-slate-500 dark:text-slate-400">{subtitle}</p>}
-      </div>
+      {inline ? (
+        <div className="flex min-w-0 flex-1 items-baseline gap-2">
+          <h1 className="shrink-0 text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-2xl">{title}</h1>
+          {subtitle && <p className="min-w-0 truncate text-sm text-slate-500 dark:text-slate-400">{subtitle}</p>}
+        </div>
+      ) : (
+        <div className="min-w-0 flex-1">
+          <h1 className="truncate text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-2xl">{title}</h1>
+          {subtitle && <p className="text-sm text-slate-500 dark:text-slate-400">{subtitle}</p>}
+        </div>
+      )}
       {right}
+    </div>
+  );
+}
+
+/* Actions d'en-tête en icônes seules (téléphone), regroupées en UN bloc compact
+   (boutons accolés, séparés d'un filet) : 40 × 44 px chacun, assez pour le
+   pouce tout en laissant le titre ET son sous-titre tenir sur la ligne du logo
+   jusqu'à 360 px de large. Le premier, `primary`, est l'action principale.
+   `actions` : [{ label, icon, onClick, primary }] ; nom accessible obligatoire. */
+export function HeaderActions({ actions, className = "" }) {
+  return (
+    <div className={`flex shrink-0 overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-700 ${className}`}>
+      {actions.map((a, i) => (
+        <button
+          key={a.label}
+          onClick={a.onClick}
+          aria-label={a.label}
+          title={a.label}
+          className={`flex h-11 w-10 items-center justify-center transition ${i > 0 ? "border-l border-slate-200 dark:border-slate-700" : ""} ${
+            a.primary
+              ? "bg-violet-600 text-white hover:bg-violet-700"
+              : "text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
+          }`}
+        >
+          {a.icon}
+        </button>
+      ))}
     </div>
   );
 }

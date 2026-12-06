@@ -53,7 +53,7 @@ export default function AccountPage({ pseudo, decks, uid, account, onRename, onR
     <>
       <Shell>
         <StickyTop>
-          <Header home title="Compte" subtitle={pseudo} />
+          <Header home inline title="Compte" subtitle={pseudo} />
         </StickyTop>
 
         <div className="mt-2 space-y-5 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-700">

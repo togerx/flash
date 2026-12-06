@@ -5,7 +5,7 @@ import {
   Search, GitMerge, MoreVertical,
   ShieldCheck, Mail, Share2, Folder, GripVertical,
 } from "lucide-react";
-import { Shell, Header, StickyTop, ConfirmModal, Logo, Loading, Modal, Highlight } from "./components/ui";
+import { Shell, Header, HeaderActions, StickyTop, ConfirmModal, Logo, Loading, Modal, Highlight } from "./components/ui";
 import DeckView from "./components/DeckView";
 import DeckProgress from "./components/DeckProgress";
 import ImportModal from "./components/ImportModal";
@@ -890,11 +890,24 @@ function Home({ decks, loadingDecks, uid, account, onLinkAccount, onSendVerifica
       <StickyTop>
       <Header
         home
-        title="Mes paquets"
+        inline
+        title="Paquets"
         subtitle={`${decks.length} paquet${decks.length > 1 ? "s" : ""}`}
+        right={
+          // Téléphone : les trois actions en icônes, dans l'en-tête (une ligne de
+          // moins dans l'en-tête collant). Plus large : boutons avec texte dessous.
+          <HeaderActions
+            className="md:hidden"
+            actions={[
+              { label: "Nouveau paquet", icon: <Plus size={20} />, onClick: () => setCreating(true), primary: true },
+              { label: "Rejoindre par code", icon: <LogIn size={18} />, onClick: () => setJoining(true) },
+              { label: "Importer", icon: <Upload size={18} />, onClick: () => setImporting(true) },
+            ]}
+          />
+        }
       />
 
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className="mt-4 hidden flex-wrap gap-2 md:flex">
         <button onClick={() => setCreating(true)} className="flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 font-semibold text-white transition hover:bg-violet-700"><Plus size={17} /> Nouveau paquet</button>
         <button onClick={() => setJoining(true)} className="flex items-center gap-2 rounded-xl bg-white dark:bg-slate-900 px-4 py-2.5 font-semibold text-slate-800 dark:text-slate-200 shadow-sm ring-1 ring-slate-200 dark:ring-slate-700 transition hover:ring-slate-300 dark:hover:ring-slate-600"><LogIn size={17} /> Rejoindre par code</button>
         <button onClick={() => setImporting(true)} className="flex items-center gap-2 rounded-xl bg-white dark:bg-slate-900 px-4 py-2.5 font-semibold text-slate-800 dark:text-slate-200 shadow-sm ring-1 ring-slate-200 dark:ring-slate-700 transition hover:ring-slate-300 dark:hover:ring-slate-600"><Upload size={17} /> Importer</button>

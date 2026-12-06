@@ -345,6 +345,16 @@ cors.json                (optionnel — CORS Storage, désormais peu utile)
   (Storage n'a pas de file d'attente)
 - **Clavier** : Échap ferme la modale du dessus (pile) et les barres de création ;
   **Entrée = bouton principal** de la modale (`data-primary`, ignoré dans les champs)
+- **En-têtes des 3 onglets « en ligne »** (`Header inline`) : logo, titre et sous-titre
+  (`X paquets`, `X groupes`, pseudo) sur UNE ligne, titre et sous-titre sur la même
+  ligne de base ; le titre ne se tronque pas, le sous-titre cède s'il manque de place.
+  Titre de l'accueil : « Paquets » (nom de l'onglet). ⚠️ `logo.png` a **32 % de marge
+  transparente de chaque côté** : `Logo trim` la retire (marges négatives) pour coller
+  le dessin à la marge de page, à 10 px du titre.
+- **Téléphone (< 768 px) : actions en icônes** dans l'en-tête des pages Paquets
+  (Nouveau / Rejoindre / Importer) et Groupes (Créer / Rejoindre), en UN bloc compact
+  (`HeaderActions`, boutons accolés 40 × 44 px, le premier en violet) — ainsi
+  « 6 paquets » tient jusqu'à 360 px. À partir de 768 px : boutons avec texte dessous.
 - **En-tête collant** (`StickyTop` dans `ui.jsx`) sur l'accueil, la vue paquet et la
   vitrine d'un groupe : titre + barre d'outils restent en haut, la liste défile derrière
 - Logo (`assets/icon.png`) partout : accueil, en-têtes (bouton retour accueil),

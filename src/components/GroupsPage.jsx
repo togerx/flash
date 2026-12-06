@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Plus, LogIn, Users, Sparkles, ChevronRight, Loader2 } from "lucide-react";
-import { Shell, Header, StickyTop } from "./ui";
+import { Shell, Header, HeaderActions, StickyTop } from "./ui";
 import { groupHasNews } from "../lib/groups";
 
 /*
@@ -35,10 +35,25 @@ export default function GroupsPage({ groups, onOpen, onCreate, onJoin }) {
   return (
     <Shell>
       <StickyTop>
-        <Header home title="Groupes" subtitle={`${groups.length} groupe${groups.length > 1 ? "s" : ""}`} />
+        <Header
+          home
+          inline
+          title="Groupes"
+          subtitle={`${groups.length} groupe${groups.length > 1 ? "s" : ""}`}
+          right={
+            // Téléphone : actions en icônes dans l'en-tête ; plus large : boutons avec texte.
+            <HeaderActions
+              className="md:hidden"
+              actions={[
+                { label: "Créer un groupe", icon: <Plus size={20} />, onClick: () => setMode("create"), primary: true },
+                { label: "Rejoindre par code", icon: <LogIn size={18} />, onClick: () => setMode("join") },
+              ]}
+            />
+          }
+        />
         {/* Actions en tête (comme « Nouveau paquet » sur l'accueil). */}
         {!mode && (
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-4 hidden flex-wrap gap-2 md:flex">
             <button onClick={() => setMode("create")} className="flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 font-semibold text-white transition hover:bg-violet-700">
               <Plus size={17} /> Créer un groupe
             </button>
